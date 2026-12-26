@@ -16,10 +16,17 @@ struct RootView: View {
             switch m.phase {
             case .main:
                 VStack(alignment: .leading, spacing: 10) {
-                    Picker("", selection: $m.tab) {
-                        Text(T("tab.status")).tag(Tab.status)
-                        Text(T("tab.health")).tag(Tab.health)
-                    }.pickerStyle(.segmented).labelsHidden()
+                    HStack {
+                        Picker("", selection: $m.tab) {
+                            Text(T("tab.status")).tag(Tab.status)
+                            Text(T("tab.health")).tag(Tab.health)
+                        }.pickerStyle(.segmented).labelsHidden()
+                        Spacer()
+                        // Shows the other language, in that language, so it can be found by someone who can't read this one.
+                        Button { m.language = Lang.isHebrew ? "en" : "he" } label: {
+                            Label { Text(verbatim: Lang.isHebrew ? "English" : "עברית") } icon: { Image(systemName: "globe") }
+                        }.accessibilityLabel(T("set.language"))
+                    }
                     if let t = m.message {
                         HStack(alignment: .top) {
                             Label(dir(t), systemImage: "info.circle").font(.caption).fixedSize(horizontal: false, vertical: true)

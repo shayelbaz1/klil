@@ -45,6 +45,11 @@ MainActor.assumeIsolated {
         check(Klil.failing(bad.replacingOccurrences(of: "spawn scheduled", with: "running")) == nil
               && Klil.failing("runs = 1\nlast exit code = 1") == nil && Klil.failing("runs = 90\nlast exit code = 0") == nil, "healthy services not flagged")
         check(Klil.selectable([app("/a"), app("/n"), app("/c", bid: Klil.claudeID)], never: ["/n"]) == ["/a"], "select all skips locked apps and Claude")
+        do {
+            let m = Model(store: store)
+            m.language = "he"; check(T("cancel") == "ביטול", "switch to Hebrew")
+            m.language = "en"; check(T("cancel") == "Cancel" && Model(store: store).language == "en", "switch to English, and it is remembered")
+        }
         // every text used in the code exists in both languages, with the same placeholders
         let he = Lang.load("he"), en = Lang.load("en")
         check(!en.isEmpty && Set(he.keys) == Set(en.keys), "both languages have the same texts")

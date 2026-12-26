@@ -86,6 +86,7 @@ import UserNotifications
         model.opened()
         popover.contentViewController = NSHostingController(rootView: RootView(m: model))
         popover.contentSize = NSSize(width: 430, height: 680)   // before show, or it grows off the top of the screen
+        NSApp.activate()     // opened from Spotlight or Applications: come to the front, or the first click elsewhere is lost
         popover.show(relativeTo: b.bounds, of: b, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()
     }
