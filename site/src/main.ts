@@ -23,6 +23,7 @@ const weigh = (p: number) => document.documentElement.style.setProperty('--weigh
 function follow() {
   const line = innerHeight * (innerWidth > 820 ? .55 : .75)
   const now = marks.findLast(m => m.getBoundingClientRect().top < line) ?? marks[0], box = now.getBoundingClientRect()
+  document.body.dataset.now = now.dataset.stage
   const home = now.dataset.stage === 'final' ? slot : holder
   if (scene && canvas.parentElement !== home) home.append(canvas)
   scene?.go(now.dataset.stage as Stage, light, Math.min(1, Math.max(0, (line - box.top) / box.height * 1.5 - .3)))
