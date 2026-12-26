@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קליל: מפנה זיכרון ב-Mac, בלי הפעלה מחדש</title>
+<meta name="description" content="אפליקציית Mac חינמית שמראה מה תופס את הזיכרון, ומפנה אותו בכמה לחיצות.">
+<link rel="canonical" href="https://shayelbaz1.github.io/klil/">
+<link rel="alternate" hreflang="he" href="https://shayelbaz1.github.io/klil/">
+<link rel="alternate" hreflang="en" href="https://shayelbaz1.github.io/klil/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://shayelbaz1.github.io/klil/">
+<meta property="og:title" content="קליל: מפנה זיכרון ב-Mac, בלי הפעלה מחדש">
+<meta property="og:description" content="אפליקציית Mac חינמית שמראה מה תופס את הזיכרון, ומפנה אותו בכמה לחיצות.">
+<meta property="og:image" content="https://shayelbaz1.github.io/klil/og-he.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8f2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1d25" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.png">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/klil/"><img src="/icon-small.webp" width="36" height="36" alt="">קליל</a>
+  <nav><a href="/klil/en/" lang="en" hreflang="en">English</a><a href="https://github.com/shayelbaz1/klil">GitHub</a></nav>
+</header>
+<main>
+  <div class="stage">
+    <section class="panel hero" data-stage="hero">
+      <h1><span>ה-Mac שלך</span> <span>יכול להיות קליל</span></h1>
+      <p>קליל מראה מה תופס את הזיכרון, ומפנה אותו בכמה לחיצות. בלי להפעיל מחדש את המחשב.</p>
+      <a class="cta" href="https://github.com/shayelbaz1/klil/releases/latest">הורדה בחינם ל-Mac</a>
+      <button class="cta share" type="button" data-done="הקישור הועתק">שלח לעצמי את הקישור</button>
+      <small>M1 ומעלה, macOS 15 ומעלה<span class="phone">. מתקינים מה-Mac, אז שלחו את הקישור לשם.</span></small>
+    </section>
+
+    <div class="holder"><canvas aria-hidden="true"></canvas><noscript><img class="still" src="/klil/scene-he.webp" alt=""></noscript></div>
+    <div class="play">
+      <button type="button" id="free">פנה זיכרון</button>
+      <span role="status" id="state"></span>
+    </div>
+
+    <section class="panel story" data-stage="story">
+      <h2>היי, אני שי אלבז</h2>
+      <p>שנים סבלתי מ-Mac איטי שנתקע, כי יש לי רק 8GB זיכרון.</p>
+      <p>אז יצרתי אפליקציה שמראה לי בצורה יפה מה תופס מקום, ואני מפנה זיכרון בלחיצת כפתור.</p>
+      <p class="note">עכשיו היא גם שלכם, בחינם לגמרי.</p>
+    </section>
+    <section class="panel w9" data-stage="see">
+      <h2>רואים מי תופס את הזיכרון</h2>
+      <p>האפליקציות הכבדות מופיעות ראשונות, עם הזיכרון האמיתי של כל אחת, כולל תהליכי העזר שלה.</p>
+    </section>
+    <section class="panel w5" data-stage="mark">
+      <h2>מסמנים מה לסגור או להפעיל מחדש</h2>
+      <p>אפליקציות כבדות שלא היו בשימוש חצי שעה מקבלות המלצה. ההחלטה תמיד שלכם.</p>
+    </section>
+    <section class="panel w2" data-stage="free">
+      <h2>מאשרים, והזיכרון מתפנה</h2>
+      <p>מה שסימנתם נסגר בצורה מסודרת. מה שלא סימנתם נשאר פתוח.</p>
+      <p class="note">שמרו עבודה פתוחה לפני.</p>
+    </section>
+
+    <section class="panel" data-stage="status">
+      <h2>הכול בחלון אחד, משורת התפריטים</h2>
+      <p>זיכרון, גלישה לדיסק, מעבד ומקום פנוי, ומתחתם האפליקציות לפי משקל.</p>
+      <dl>
+        <dt>המלצות חכמות</dt><dd>קליל לומדת ממה שאתם מבטלים, וממליצה בהתאם.</dd>
+        <dt>מצבים</dt><dd>שומרים קבוצת אפליקציות, למשל ״עריכת וידאו״, וסוגרים אותן יחד.</dd>
+      </dl>
+      <small>הנתונים על המסך הם להדגמה. <a href="/klil/he-status.webp">לצילום המלא</a></small>
+    </section>
+    <section class="panel" data-stage="health">
+      <h2>ולשונית אחת לבריאות המחשב</h2>
+      <p>חום, סוללה, אפליקציות שהולכות ותופחות, שירותי רקע שנכשלים והתיקיות הגדולות.</p>
+      <dl>
+        <dt>עברית ואנגלית</dt><dd>מחליפים שפה בלחיצה, בראש החלון.</dd>
+      </dl>
+      <small>הנתונים על המסך הם להדגמה. <a href="/klil/he-health.webp">לצילום המלא</a></small>
+    </section>
+  </div>
+
+  <section class="never">
+    <h2>מה קליל לא עושה</h2>
+    <ul>
+      <li><strong>לא סוגרת כלום בלי אישור.</strong> לפני כל פינוי רואים את הרשימה ומאשרים.</li>
+      <li><strong>לא סוגרת בכוח.</strong> אפליקציה עם עבודה שלא נשמרה יכולה לבקש לשמור.</li>
+      <li><strong>לא מוחקת קבצים.</strong> היא רק מראה אילו תיקיות גדולות.</li>
+      <li><strong>לא אוספת מידע.</strong> אין חשבון ואין מעקב. בדיקת העדכונים מול GitHub כבויה עד שמפעילים אותה.</li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <h2>התקנה, פעם אחת</h2>
+    <ol>
+      <li>
+        <div><h3>מורידים ופותחים</h3><p>בדף ההורדות בוחרים את הקובץ שמסתיים ב-<bdi dir="ltr">.dmg</bdi>, ופותחים אותו.</p></div>
+        <svg viewBox="0 0 320 170" aria-hidden="true"><path class="paper" d="M112 18h66l34 34v100H112z"/><path class="line" d="M178 18v34h34"/><path class="accent" d="M162 70v46m-20-19 20 20 20-20"/></svg>
+      </li>
+      <li>
+        <div><h3>גוררים לתיקיית האפליקציות</h3><p>גוררים את <bdi>Klil</bdi> לתיקייה, ופותחים אותה משם.</p></div>
+        <svg viewBox="0 0 320 170" aria-hidden="true"><image href="/icon-small.webp" x="212" y="45" width="80" height="80"/><path class="accent" d="M192 85h-54m18-18-18 18 18 18"/><path class="folder" d="M24 52q0-8 8-8h28l10 12h42q8 0 8 8v54q0 8-8 8H32q-8 0-8-8z"/></svg>
+      </li>
+      <li class="big">
+        <div>
+          <h3>מאשרים את הפתיחה</h3>
+          <p>בפעם הראשונה ה-Mac יחסום את קליל. סוגרים את ההודעה ועוברים אל:</p>
+          <p class="path">הגדרות המערכת &gt; פרטיות ואבטחה &gt; פתח בכל זאת</p>
+          <p>האזהרה מופיעה כי האפליקציה לא עברה אישור של Apple. <a href="https://github.com/shayelbaz1/klil">הקוד פתוח</a>, וכל אחד יכול לבדוק אותו.</p>
+        </div>
+        <svg viewBox="0 0 320 210" aria-hidden="true"><rect class="paper" x="12" y="12" width="296" height="186" rx="14"/><path class="line" d="M222 12v186"/><rect class="bar" x="238" y="34" width="54" height="9" rx="4.5"/><rect class="bar" x="238" y="56" width="42" height="9" rx="4.5"/><rect class="on" x="230" y="76" width="70" height="22" rx="6"/><rect class="bar" x="238" y="110" width="48" height="9" rx="4.5"/><rect class="bar" x="110" y="34" width="94" height="12" rx="6"/><rect class="bar" x="60" y="62" width="144" height="8" rx="4"/><rect class="bar" x="90" y="80" width="114" height="8" rx="4"/><rect class="go" x="32" y="124" width="134" height="42" rx="10"/><text x="99" y="151">פתח בכל זאת</text></svg>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>שאלות נפוצות</h2>
+    <div>
+      <details><summary>עדיין צריך להפעיל מחדש את המחשב?</summary><p>פחות. קליל לא יכולה לפנות זיכרון ש-macOS עצמו מחזיק.</p></details>
+      <details><summary>למה יש גלישה לדיסק גם כשהכול בסדר?</summary><p>קצת גלישה זה רגיל. קליל אומרת שהמחשב עמוס מאוד רק כש-macOS מדווח על לחץ קריטי, או כשמידע עובר לדיסק במהירות.</p></details>
+      <details><summary>הסמל לא מופיע. מה עושים?</summary><p>כששורת התפריטים מלאה, סמלים מסתתרים מאחורי המגרעת. אפשר לסגור אפליקציה אחרת משורת התפריטים, או לפתוח שוב את קליל מתיקיית האפליקציות כדי להציג את החלון.</p></details>
+      <details><summary>למה Claude אף פעם לא מומלץ לסגירה?</summary><p>הפעלה מחדש שלו עוצרת שיחות פעילות. אפשר לסמן אותו ידנית.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="panel" data-stage="final">
+      <h2>מוזמנים להוריד, בחינם</h2>
+      <p>תיהנו ממנה, ותעדכנו אותי אם <a href="https://github.com/shayelbaz1/klil/issues/new">בא לכם שדרוג</a>.</p>
+      <p class="note">באהבה, שי</p>
+      <a class="cta" href="https://github.com/shayelbaz1/klil/releases/latest">הורדה בחינם ל-Mac</a>
+      <button class="cta share" type="button" data-done="הקישור הועתק">שלח לעצמי את הקישור</button>
+      <small>M1 ומעלה, macOS 15 ומעלה<span class="phone">. מתקינים מה-Mac, אז שלחו את הקישור לשם.</span></small>
+    </div>
+    <div class="slot"></div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/shayelbaz1/klil">GitHub</a>
+  <a href="https://github.com/shayelbaz1/klil/blob/main/LICENSE">רישיון MIT</a>
+  <span>אין קשר ל-Apple</span>
+</footer>
+</body>
+</html>

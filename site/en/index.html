@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klil: free up memory on your Mac without a restart</title>
+<meta name="description" content="A free Mac app that shows what is using your memory and frees it in a few clicks.">
+<link rel="canonical" href="https://shayelbaz1.github.io/klil/en/">
+<link rel="alternate" hreflang="he" href="https://shayelbaz1.github.io/klil/">
+<link rel="alternate" hreflang="en" href="https://shayelbaz1.github.io/klil/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://shayelbaz1.github.io/klil/en/">
+<meta property="og:title" content="Klil: free up memory on your Mac without a restart">
+<meta property="og:description" content="A free Mac app that shows what is using your memory and frees it in a few clicks.">
+<meta property="og:image" content="https://shayelbaz1.github.io/klil/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8f2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1d25" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.png">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/klil/en/"><img src="/icon-small.webp" width="36" height="36" alt="">Klil</a>
+  <nav><a href="/klil/" lang="he" hreflang="he">עברית</a><a href="https://github.com/shayelbaz1/klil">GitHub</a></nav>
+</header>
+<main>
+  <div class="stage">
+    <section class="panel hero" data-stage="hero">
+      <h1><span>Your Mac can</span> <span>feel light again</span></h1>
+      <p>Klil shows what is using your memory and frees it in a few clicks. No restart needed.</p>
+      <a class="cta" href="https://github.com/shayelbaz1/klil/releases/latest">Download free for Mac</a>
+      <button class="cta share" type="button" data-done="Link copied">Send myself the link</button>
+      <small>M1 or later, macOS 15 or later<span class="phone">. You install it on the Mac, so send the link there.</span></small>
+    </section>
+
+    <div class="holder"><canvas aria-hidden="true"></canvas><noscript><img class="still" src="/klil/scene-en.webp" alt=""></noscript></div>
+    <div class="play">
+      <button type="button" id="free">Free up memory</button>
+      <span role="status" id="state"></span>
+    </div>
+
+    <section class="panel story" data-stage="story">
+      <h2>Hi, I’m Shay Elbaz</h2>
+      <p>For years I put up with a slow Mac that kept freezing, because it only has 8GB of memory.</p>
+      <p>So I made an app that shows me clearly what is taking up space, and I free memory at the press of a button.</p>
+      <p class="note">Now it’s yours too, completely free.</p>
+    </section>
+    <section class="panel w9" data-stage="see">
+      <h2>See what is using your memory</h2>
+      <p>The heaviest apps come first, each with the memory it really uses, helper processes included.</p>
+    </section>
+    <section class="panel w5" data-stage="mark">
+      <h2>Pick what to close or restart</h2>
+      <p>Klil recommends heavy apps you haven’t used for half an hour. The choice is always yours.</p>
+    </section>
+    <section class="panel w2" data-stage="free">
+      <h2>Confirm, and memory frees up</h2>
+      <p>The apps you picked quit normally. Everything else stays open.</p>
+      <p class="note">Save your open work first.</p>
+    </section>
+
+    <section class="panel" data-stage="status">
+      <h2>One window, right in the menu bar</h2>
+      <p>Memory, swap, CPU and free space, with your apps below them by weight.</p>
+      <dl>
+        <dt>Smart recommendations</dt><dd>Klil learns from what you dismiss and adjusts.</dd>
+        <dt>Modes</dt><dd>Save a group of apps, such as “Video editing”, and close them together.</dd>
+      </dl>
+      <small>The data on screen is sample data. <a href="/klil/en-status.webp">See the full screenshot</a></small>
+    </section>
+    <section class="panel" data-stage="health">
+      <h2>And one tab for your Mac’s health</h2>
+      <p>Heat, battery, apps that keep growing, background services that fail, and your largest folders.</p>
+      <dl>
+        <dt>English and Hebrew</dt><dd>Switch with one click at the top of the window.</dd>
+      </dl>
+      <small>The data on screen is sample data. <a href="/klil/en-health.webp">See the full screenshot</a></small>
+    </section>
+  </div>
+
+  <section class="never">
+    <h2>What Klil never does</h2>
+    <ul>
+      <li><strong>Never closes anything without asking.</strong> You see the list and confirm it every time.</li>
+      <li><strong>Never force-quits.</strong> An app with unsaved work can still ask you to save.</li>
+      <li><strong>Never deletes files.</strong> It only shows which folders are large.</li>
+      <li><strong>Never collects your data.</strong> No account and no tracking. The GitHub update check is off until you turn it on.</li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install it once</h2>
+    <ol>
+      <li>
+        <div><h3>Download and open</h3><p>On the download page, choose the file that ends in .dmg and open it.</p></div>
+        <svg viewBox="0 0 320 170" aria-hidden="true"><path class="paper" d="M112 18h66l34 34v100H112z"/><path class="line" d="M178 18v34h34"/><path class="accent" d="M162 70v46m-20-19 20 20 20-20"/></svg>
+      </li>
+      <li>
+        <div><h3>Drag it to Applications</h3><p>Drag Klil into the folder, then open it from there.</p></div>
+        <svg viewBox="0 0 320 170" aria-hidden="true"><image href="/icon-small.webp" x="28" y="45" width="80" height="80"/><path class="accent" d="M128 85h54m-18-18 18 18-18 18"/><path class="folder" d="M200 52q0-8 8-8h28l10 12h42q8 0 8 8v54q0 8-8 8h-80q-8 0-8-8z"/></svg>
+      </li>
+      <li class="big">
+        <div>
+          <h3>Allow it to open</h3>
+          <p>The first time, your Mac will block Klil. Close the message and go to:</p>
+          <p class="path">System Settings &gt; Privacy &amp; Security &gt; Open Anyway</p>
+          <p>You see the warning because Apple has not checked this app. <a href="https://github.com/shayelbaz1/klil">The code is open</a>, so anyone can check it.</p>
+        </div>
+        <svg viewBox="0 0 320 210" aria-hidden="true"><rect class="paper" x="12" y="12" width="296" height="186" rx="14"/><path class="line" d="M222 12v186"/><rect class="bar" x="238" y="34" width="54" height="9" rx="4.5"/><rect class="bar" x="238" y="56" width="42" height="9" rx="4.5"/><rect class="on" x="230" y="76" width="70" height="22" rx="6"/><rect class="bar" x="238" y="110" width="48" height="9" rx="4.5"/><rect class="bar" x="110" y="34" width="94" height="12" rx="6"/><rect class="bar" x="60" y="62" width="144" height="8" rx="4"/><rect class="bar" x="90" y="80" width="114" height="8" rx="4"/><rect class="go" x="32" y="124" width="134" height="42" rx="10"/><text x="99" y="151">Open Anyway</text></svg>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Do I still need to restart my Mac?</summary><p>Less often. Klil can’t free memory that macOS itself is holding.</p></details>
+      <details><summary>Why is there swap when everything is fine?</summary><p>Some swap is normal. Klil says your Mac is overloaded only when macOS reports critical pressure, or when data is moving to disk quickly.</p></details>
+      <details><summary>I can’t see the icon. What now?</summary><p>When the menu bar is full, icons hide behind the notch. Quit another menu bar app, or open Klil again from Applications to show its window.</p></details>
+      <details><summary>Why is Claude never recommended for closing?</summary><p>Restarting it stops active chats. You can still pick it yourself.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="panel" data-stage="final">
+      <h2>It’s free. Help yourself</h2>
+      <p>Enjoy it, and tell me if there’s <a href="https://github.com/shayelbaz1/klil/issues/new">something you’d like added</a>.</p>
+      <p class="note">With love, Shay</p>
+      <a class="cta" href="https://github.com/shayelbaz1/klil/releases/latest">Download free for Mac</a>
+      <button class="cta share" type="button" data-done="Link copied">Send myself the link</button>
+      <small>M1 or later, macOS 15 or later<span class="phone">. You install it on the Mac, so send the link there.</span></small>
+    </div>
+    <div class="slot"></div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/shayelbaz1/klil">GitHub</a>
+  <a href="https://github.com/shayelbaz1/klil/blob/main/LICENSE">MIT License</a>
+  <span>Not affiliated with Apple</span>
+</footer>
+</body>
+</html>
