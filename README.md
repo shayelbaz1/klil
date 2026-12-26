@@ -30,14 +30,14 @@ Klil (Hebrew קליל, "light") is a small menu bar app. When memory fills up, m
 Apple silicon and macOS 15 or later. Tested on a MacBook Pro M3 with macOS 26.2 only.
 
 ## Install
-1. Download `Klil-2.0.0.dmg` from [Releases](../../releases) and open it.
+1. Download `Klil-2.0.1.dmg` from [Releases](../../releases) and open it.
 2. Drag Klil to Applications, then open it.
 3. macOS will say it cannot verify the app, because Klil is not notarized by Apple. To allow it, open **System Settings > Privacy & Security**, scroll down, and choose **Open Anyway**. You do this once.
 
 To check the download, compare this with the `.sha256` file:
 
 ```bash
-shasum -a 256 ~/Downloads/Klil-2.0.0.dmg
+shasum -a 256 ~/Downloads/Klil-2.0.1.dmg
 ```
 
 ## Uninstall

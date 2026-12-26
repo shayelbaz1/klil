@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1
+- Hebrew: the count of startup services now reads in the right order.
+
 ## 2.0.0
 - Select all, and "Suggested only". Locked apps and Claude are left out.
 - Modes: save a set of apps to close together. Klil still asks first.
