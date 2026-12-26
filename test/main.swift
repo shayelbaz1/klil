@@ -109,7 +109,8 @@ MainActor.assumeIsolated {
             m.language = lang
             m.system = SystemState(usedGB: 6.4, totalGB: 8, swapGB: 5.2, swapMBps: 12, cpu: 0.37, diskFreeGB: 61, diskTotalGB: 926, pressure: 2, uptimeDays: 3.2, heat: 1)
             m.apps = [demo("Photos", 3.1, 0.42, idle: 0, front: true), demo("Preview", 2.4, 0.03, idle: 3 * 3600, Klil.browsers.first!),
-                      demo("Music", 0.9, 0.06, idle: 5000, audio: true), demo("Notes", 0.5, 0.01, idle: 7200), demo("Calendar", 0.2, 0, idle: 900)]
+                      demo("Music", 0.9, 0.06, idle: 5000, audio: true), demo("Notes", 0.5, 0.01, idle: 7200), demo("Calendar", 0.2, 0, idle: 900),
+                      demo("Maps", 0.18, 0, idle: 1500), demo("Reminders", 0.12, 0, idle: 600)]
             m.setRestart(m.apps[1], true); m.setNever(m.apps[4], true)
             m.picked = m.recommendedIDs
             m.history = (0..<120).map { (i: Int) -> (t: Date, gb: Double) in

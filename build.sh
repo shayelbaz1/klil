@@ -49,7 +49,14 @@ place() {   # replace only something that really is Klil
 }
 place "$PWD/build/Klil.app"
 case "$CMD" in
-  install) place /Applications/Klil.app ;;
+  install)
+    # restart a running copy, or the old version stays open until the next login
+    WAS=$(pgrep -f '^/Applications/Klil.app/' || true)
+    place /Applications/Klil.app
+    if [ -n "$WAS" ]; then
+      kill $WAS; while kill -0 $WAS 2>/dev/null; do sleep 0.2; done
+      open /Applications/Klil.app
+    fi ;;
   dmg)
     mkdir "$T/dmg"; ditto "$A" "$T/dmg/Klil.app"; ln -s /Applications "$T/dmg/Applications"
     hdiutil create -quiet -ov -volname Klil -srcfolder "$T/dmg" -format UDZO "build/Klil-$VERSION.dmg"

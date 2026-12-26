@@ -10,12 +10,12 @@
 :root {
   --ink: #0b2a35; --soft: #48636d; --bg: #e8f2f3; --blue: #0d6bc7; --teal: #29ccb3;
   --weight: 900;
-  --panel: #d9e8ea; --rule: #b7cbd0; --link: #0d6bc7; --band: #0b2a35;
+  --panel: #d9e8ea; --rule: #b7cbd0; --link: #0d6bc7; --band: #0b2a35; --sheet: #cfe6ea; --bar: #f4fafb;
   color-scheme: light dark;
   font-family: "Noto Sans Variable", "Noto Sans Hebrew Variable", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #eef6f7; --soft: #a9c1c8; --bg: #0a1d25; --panel: #14323e; --rule: #2b4c58; --link: #7cc0ff; --band: #123845; }
+  :root { --ink: #eef6f7; --soft: #a9c1c8; --bg: #0a1d25; --panel: #14323e; --rule: #2b4c58; --link: #7cc0ff; --band: #123845; --sheet: #12323d; --bar: #0a1d25; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -33,7 +33,7 @@ nav { display: flex; gap: 26px; }
 .stage { position: relative; display: grid; }
 .stage > * { grid-column: 1; }
 .no3d .play { display: none; }
-.holder { grid-row: 1 / span 7; position: sticky; top: 0; align-self: start; height: 100svh; min-height: 600px; }
+.holder { grid-row: 1 / span 8; position: sticky; top: 0; align-self: start; height: 100svh; min-height: 600px; }
 canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 /* The scene starts where the section starts, so floating blocks fade in instead of being cut. */
 .slot canvas { mask-image: linear-gradient(transparent, #000 14%); }
@@ -76,6 +76,23 @@ small a, .install a, .final p a { color: var(--link); text-underline-offset: 4px
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 
 .on-phone a.cta { display: none; } .on-phone .cta.share { display: inline-block; } .on-phone .phone { display: inline; }
+/* The window itself, on a solid sheet that slides over the scene. */
+.look {
+  position: relative; z-index: 4; background: var(--sheet); display: grid; align-items: start; justify-content: center;
+  grid-template-columns: minmax(240px, 380px) repeat(2, minmax(0, 400px)); gap: 0 clamp(24px, 3.2vw, 56px); padding: 42px clamp(20px, 5vw, 80px) clamp(70px, 8vw, 120px);
+}
+.look .bar { position: absolute; inset: 0 0 auto; padding: 9px clamp(20px, 5vw, 80px); display: flex; gap: 18px; align-items: center; background: var(--bar); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gauge { width: 24px; background: none; border-radius: 0; fill: none; stroke: currentColor; } .gauge * { stroke-width: 2; }
+.look .lead { padding-top: clamp(60px, 9vw, 130px); }
+.look .lead p { margin: 22px 0 0; font-size: 1.25rem; line-height: 1.6; }
+.look .lead small { margin-top: 22px; }
+.look h2 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); }
+figure { margin: 34px 0 0; }
+figure + figure { margin-top: clamp(34px, 7vw, 100px); }
+figure picture { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 18px 40px rgb(11 42 53 / .2); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 18px; font-size: 1.05rem; line-height: 1.55; }
+
 .never, .install, .faq { padding: clamp(80px, 11vw, 160px) clamp(20px, 6vw, 96px); }
 .never { background: var(--band); color: #fff; }
 .never ul { list-style: none; margin: clamp(36px, 5vw, 72px) 0 0; padding: 0; }
@@ -129,6 +146,8 @@ footer a { color: inherit; text-underline-offset: 4px; }
   .never li, .install ol, .install .big, .faq { grid-template-columns: minmax(0, 1fr); }
   .hero small, .final small { text-align: center; }
   .on-phone .cta.share { display: block; }
+  .look { grid-template-columns: minmax(0, 430px); padding-bottom: 64px; }
+  .look .lead { padding-top: 40px; }
   .final .panel { min-height: 0; }
   .slot { position: relative; height: 46svh; min-height: 310px; }
 }
