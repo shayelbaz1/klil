@@ -136,3 +136,17 @@
 "move.body" = "It will show up in Spotlight, and opening at login will work properly.";
 "move.yes" = "Move";
 "move.no" = "Not now";
+"awake" = "Stay awake with the lid closed";
+"awake.on" = "Awake with the lid closed";
+"awake.until" = "Awake until {0}, lid closed";
+"awake.note" = "Keep out of bags. Ends at 10% battery.";
+"awake.outside" = "Turned on outside Klil, with no timer.";
+"awake.start" = "Turn on";
+"awake.change" = "Change";
+"awake.stop" = "Turn off";
+"awake.hour" = "For an hour";
+"awake.hours" = "For {0} hours";
+"awake.forever" = "Until I turn it off";
+"awake.ask" = "Klil wants to keep your Mac awake with the lid closed.";
+"awake.askOff" = "Klil wants to let your Mac sleep normally again.";
+"awake.failed" = "Nothing changed. The password was not entered, or macOS refused.";

@@ -82,7 +82,7 @@ enum Klil {
     }
 }
 
-private func sysctlValue<T: BitwiseCopyable>(_ name: String, _ initial: T) -> T {
+func sysctlValue<T: BitwiseCopyable>(_ name: String, _ initial: T) -> T {
     var v = initial, n = MemoryLayout<T>.size
     sysctlbyname(name, &v, &n, nil, 0)
     return v

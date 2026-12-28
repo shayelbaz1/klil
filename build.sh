@@ -6,10 +6,10 @@
 #                       "quit" opens and closes TextEdit; run it on your own Mac, not in CI
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=2.0.1
+VERSION=2.1.0
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
 FLAGS=(-O -swift-version 5 -target arm64-apple-macosx15.0)
-LIB=(Sources/L10n.swift Sources/Measure.swift Sources/Health.swift Sources/Model.swift Sources/Views.swift)
+LIB=(Sources/L10n.swift Sources/Measure.swift Sources/Health.swift Sources/Awake.swift Sources/Model.swift Sources/Views.swift)
 CMD=${1:-build}
 if [ "$CMD" = test ]; then
   swiftc "${FLAGS[@]}" "${LIB[@]}" test/main.swift -o "$T/t"

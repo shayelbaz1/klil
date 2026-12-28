@@ -9,6 +9,8 @@ struct HealthSnap: View {
             .environment(\.layoutDirection, Lang.isHebrew ? .rightToLeft : .leftToRight).environment(\.locale, Locale(identifier: Lang.code))
     }
 }
+/// Draws at 2x even when the lid is closed and there is no Retina screen.
+final class RetinaWindow: NSWindow { override var backingScaleFactor: CGFloat { 2 } }
 func check(_ ok: Bool, _ what: String) { print(ok ? "ok  " : "FAIL", what); if !ok { exit(1) } }
 func pump(_ s: TimeInterval) { RunLoop.main.run(until: Date() + s) }
 let mode = CommandLine.arguments.dropFirst().first ?? "logic"
@@ -81,6 +83,35 @@ MainActor.assumeIsolated {
         m.toggle(t); check(m.picked.isEmpty, "locked app can't be ticked"); m.setRestart(t, true)
         check(!m.statusIcon, "plain icon by default"); m.statusIcon = true
         let m2 = Model(store: store); check(m2.statusIcon, "icon choice survives relaunch"); check(m2.never == [t.id] && m2.willRestart(t), "choices survive relaunch")
+        do {   // the lid-closed loop, with a stand-in for pmset so nothing on this Mac changes
+            let d = NSTemporaryDirectory() + suite, f = d + "/until", log = d + "/log", fake = d + "/pmset"
+            try! FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(atPath: d) }
+            func loop(_ end: Double?, battery: String, during: (Process) -> Void = { _ in }) -> (log: String, took: Double) {
+                try? FileManager.default.removeItem(atPath: log)
+                try! "#!/bin/sh\n[ \"$2\" = batt ] && { echo \"\(battery)\"; exit; }\necho \"$*\" >> '\(log)'\n".write(toFile: fake, atomically: true, encoding: .utf8)
+                try! FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: fake)
+                if let end { try! "\(Int(Date().timeIntervalSince1970 + end))".write(toFile: f, atomically: true, encoding: .utf8) }
+                let p = Process(), t = Date(); p.executableURL = URL(fileURLWithPath: "/bin/sh"); p.standardError = FileHandle.nullDevice
+                p.arguments = ["-c", Awake.loop.replacingOccurrences(of: "/usr/bin/pmset", with: "'\(fake)'"), "klil", f]
+                try! p.run(); during(p)
+                while p.isRunning && Date().timeIntervalSince(t) < 20 { usleep(100_000) }
+                if p.isRunning { p.terminate(); return ("still running", 20) }
+                // with the lid closed right now, the loop rightly also asks for sleep at the end
+                return (try! String(contentsOfFile: log, encoding: .utf8).replacingOccurrences(of: "sleepnow\n", with: ""), Date().timeIntervalSince(t))
+            }
+            let onOff = "-a disablesleep 1\n-a disablesleep 0\n", low = "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=1)\t9%; discharging"
+            let mid = low.replacingOccurrences(of: "9%", with: "66%"), plugged = low.replacingOccurrences(of: "Battery Power", with: "AC Power")
+            var r = loop(4, battery: mid); check(r.log == onOff && r.took > 3 && r.took < 12, "awake: sleep returns when the time is up")
+            r = loop(4, battery: plugged); check(r.log == onOff && r.took > 3, "awake: low battery is fine on the charger")
+            r = loop(600, battery: low); check(r.log == onOff && r.took < 5, "awake: sleep returns at low battery")
+            r = loop(600, battery: mid) { _ in usleep(1_000_000); try! FileManager.default.removeItem(atPath: f) }
+            check(r.log == onOff && r.took < 6, "awake: turning off needs no password")
+            r = loop(600, battery: mid) { usleep(1_000_000); $0.terminate() }; check(r.log == onOff && r.took < 6, "awake: sleep returns at shutdown")
+            try! "\(Int(Date().timeIntervalSince1970) + 600)".write(toFile: f, atomically: true, encoding: .utf8)
+            check(Awake.until(file: f, boot: .distantPast) != nil && Awake.until(file: f, boot: Date() + 60) == nil && Awake.until(file: f, now: Date() + 900, boot: .distantPast) == nil,
+                  "awake: old timers are ignored")
+        }
         // measurement vs `footprint`, the system tool behind Activity Monitor's number
         let me = NSWorkspace.shared.runningApplications.filter { $0.bundleIdentifier == "com.google.Chrome" || $0.bundleIdentifier == Klil.claudeID }
         for a in me {
@@ -121,18 +152,20 @@ MainActor.assumeIsolated {
             m.leaks = [Leak(id: "l", name: "Music", from: 0.4, to: 1.9, over: 2 * 86400)]
             m.days = [Model.day(now): Day(spikes: 4, apps: ["Photos": 9, "Preview": 7, "Music": 3])]
             m.folders = [Folder(id: "Movies", gb: 182), Folder(id: "Pictures", gb: 96.4), Folder(id: "Library", gb: nil)]
-            for (n, p, tab) in [("main", Phase.main, Tab.status), ("health", .main, .health), ("confirm", .confirm, .status), ("mode", .nameMode, .status),
+            for (n, p, tab) in [("main", Phase.main, Tab.status), ("awake", .main, .status), ("health", .main, .health), ("confirm", .confirm, .status), ("mode", .nameMode, .status),
                                 ("result", .result(.init(before: 5.2, after: 2.1, done: ["Preview"], stuck: ["Notes"])), .status)] {
-                m.phase = p; m.tab = tab
+                m.phase = p; m.tab = tab; m.awake = n == "awake"
+                m.awakeUntil = m.awake ? Calendar.current.date(bySettingHour: 18, minute: 30, second: 0, of: now) : nil
                 if tab == .health { pump(1.5); m.startup = ["a", "b", "c"]; m.services = [Service(id: "com.example.helper", runs: 1240, code: "78: EX_CONFIG")] }
                 m.message = nil
                 let tall: CGFloat = n == "health" ? 1000 : 680
                 let v = NSHostingView(rootView: Group { if n == "health" { HealthSnap(m: m) } else { RootView(m: m) } }.background(Color(nsColor: .windowBackgroundColor)))
-                let w = NSWindow(contentRect: .init(x: -3000, y: 0, width: 430, height: tall), styleMask: .borderless, backing: .buffered, defer: false)
+                let w = RetinaWindow(contentRect: .init(x: -3000, y: 0, width: 430, height: tall), styleMask: .borderless, backing: .buffered, defer: false)
                 w.isReleasedWhenClosed = false
                 w.appearance = NSAppearance(named: dark ? .darkAqua : .aqua); w.contentView = v
                 w.orderFrontRegardless(); v.layoutSubtreeIfNeeded(); pump(0.3)
-                let b = v.bitmapImageRepForCachingDisplay(in: v.bounds)!; v.cacheDisplay(in: v.bounds, to: b)
+                let b = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 860, pixelsHigh: Int(tall) * 2, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+                b.size = v.bounds.size; v.cacheDisplay(in: v.bounds, to: b)
                 try! b.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "\(dir)/\(lang)-\(dark ? "dark" : "light")-\(n).png"))
                 w.close()
             }

@@ -19,6 +19,7 @@ Klil (Hebrew קליל, "light") is a small menu bar app. When memory fills up, m
 - **Suggestions:** heavy apps you have not used for 30 minutes. Klil learns from what you untick.
 - **Modes:** save a set of apps, such as "Video editing", and close them together.
 - **Health:** heat and fan speed, apps that keep growing, background services that keep failing, and largest folders.
+- **Awake with the lid closed:** for 1 to 8 hours or until you turn it off. macOS asks for your password once. Normal sleep returns by itself when the time is up or the battery reaches 10%. Keep the Mac out of a bag meanwhile, since it can overheat.
 - **Hebrew and English,** light and dark.
 
 ## What it never does
@@ -30,14 +31,14 @@ Klil (Hebrew קליל, "light") is a small menu bar app. When memory fills up, m
 Apple silicon and macOS 15 or later. Tested on a MacBook Pro M3 with macOS 26.2 only.
 
 ## Install
-1. Download `Klil-2.0.1.dmg` from [Releases](../../releases) and open it.
+1. Download `Klil-2.1.0.dmg` from [Releases](../../releases) and open it.
 2. Drag Klil to Applications, then open it.
 3. macOS will say it cannot verify the app, because Klil is not notarized by Apple. To allow it, open **System Settings > Privacy & Security**, scroll down, and choose **Open Anyway**. You do this once.
 
 To check the download, compare this with the `.sha256` file:
 
 ```bash
-shasum -a 256 ~/Downloads/Klil-2.0.1.dmg
+shasum -a 256 ~/Downloads/Klil-2.1.0.dmg
 ```
 
 ## Uninstall

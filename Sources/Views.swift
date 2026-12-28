@@ -79,6 +79,7 @@ struct StatusView: View {
                 }
             }
             HistoryGraph(points: m.history)
+            AwakeRow(m: m)
             if let r = m.rebootAdvice { Label(dir(r), systemImage: "arrow.clockwise.circle").font(.caption).fixedSize(horizontal: false, vertical: true) }
             Divider()
             if s.level != .good, !m.apps.isEmpty, m.recommendedIDs.isEmpty {
@@ -104,6 +105,29 @@ struct StatusView: View {
                 Button(T("free")) { m.phase = .confirm }.buttonStyle(.borderedProminent).disabled(c.isEmpty)
             }
         }
+    }
+}
+
+struct AwakeRow: View {
+    @ObservedObject var m: Model
+    var body: some View {
+        HStack {
+            Image(systemName: m.awake ? "cup.and.saucer.fill" : "cup.and.saucer").foregroundStyle(m.awake ? .orange : .secondary)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(!m.awake ? T("awake") : m.awakeUntil.map { $0 < Awake.forever ? T("awake.until", $0.formatted(.dateTime.hour().minute().locale(Locale(identifier: Lang.code)))) : T("awake.on") } ?? T("awake.on"))
+                if m.awake { Text(T(m.awakeUntil == nil ? "awake.outside" : "awake.note")).font(.caption2).foregroundStyle(.secondary) }
+            }
+            Spacer()
+            if m.awakeBusy { ProgressView().controlSize(.small) } else {
+                Menu(T(m.awake ? "awake.change" : "awake.start")) {
+                    ForEach([1, 2, 4, 8], id: \.self) { h in
+                        Button(T(h == 1 ? "awake.hour" : "awake.hours", "\(h)")) { m.setAwake(until: Date() + Double(h) * 3600) }
+                    }
+                    Button(T("awake.forever")) { m.setAwake(until: Awake.forever) }
+                }.fixedSize()
+                if m.awake { Button(T("awake.stop")) { m.setAwake(until: nil) } }
+            }
+        }.font(.callout)
     }
 }
 

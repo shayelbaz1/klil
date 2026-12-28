@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.0
+- Stay awake with the lid closed, with a timer. Asks for your Mac password once, and normal sleep comes back by itself when the time is up or the battery reaches 10%.
+
 ## 2.0.1
 - Hebrew: the count of startup services now reads in the right order.
 

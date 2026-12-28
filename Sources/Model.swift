@@ -35,6 +35,11 @@ enum Tab { case status, health }
     @Published var onBattery = false
     @Published var days: [String: Day]
 
+    // Awake with the lid closed
+    @Published var awake = false
+    @Published var awakeUntil: Date?
+    @Published var awakeBusy = false
+
     var onLevel: (Level) -> Void = { _ in }
     var onHotKey: (Bool) -> Void = { _ in }
 
@@ -100,6 +105,7 @@ enum Tab { case status, health }
 
     private func tick() {
         system = meter.sample()
+        if !awakeBusy { readAwake() }
         let now = Date()
         if history.last.map({ now.timeIntervalSince($0.t) >= 25 }) ?? true { history.append((now, system.swapGB)) }
         history.removeAll { now.timeIntervalSince($0.t) > 3600 }
@@ -274,6 +280,24 @@ enum Tab { case status, health }
     var weekSpikes: Int { days.values.reduce(0) { $0 + $1.spikes } }
     var weekTop: [String] {
         days.values.reduce(into: [String: Double]()) { $0.merge($1.apps, uniquingKeysWith: +) }.sorted { $0.value > $1.value }.prefix(3).map(\.key)
+    }
+
+    // MARK: awake
+
+    private func readAwake() { awake = Awake.isOn; awakeUntil = awake ? Awake.until() : nil }
+
+    /// nil turns it off.
+    func setAwake(until end: Date?) {
+        awakeBusy = true; message = nil
+        let ask = T(end == nil ? "awake.askOff" : "awake.ask")
+        DispatchQueue.global(qos: .userInitiated).async {
+            let ok = end.map { Awake.start(until: $0, prompt: ask) } ?? Awake.stop(prompt: ask)
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                self.awakeBusy = false; self.readAwake()
+                if !ok { self.message = T("awake.failed") }
+            }
+        }
     }
 
     // MARK: updates (off unless asked for; talks only to GitHub)
